@@ -99,7 +99,11 @@ function handleAddFighter(fighter){
 
   //Remove fighters from zombieFighters
 const updatedZombies = zombieFighters.filter((zombie) => zombie.id !== fighter.id)
-//filters array without that fighter
+
+// My notes: (you can ignore)
+// filters array without that fighter - it removes items from an array based on a condition. it CREATES a new array; it doesnt update the original one. 
+// filter syntax -> array.filter((item) => condition)
+// if condition is true, keep it. if its false, remove it. so here, if zombie.id is not equal to fighter, remove it. 
 
 setZombieFighters(updatedZombies)
 
@@ -125,6 +129,11 @@ function handleRemoveFighter(fighter){
 const totalStrength = team.reduce(
   (sum, fighter) => sum + fighter.strength, 0
 )
+
+// My notes: (you can ignore)
+// .reduce turns an array into a single value. 
+// syntax: array.reduce((accumulator, currentItem) => {
+// return newAccumulator }, startingValue. so here we're returning the newAccumulator with sum + fighter.strength, and 0 is the starting value. 
 
 const totalAgility = team.reduce(
   (sum, fighter) => sum + fighter.agility, 0
